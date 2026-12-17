@@ -69,7 +69,7 @@ Production-ready, responsive multi-page website for **TSE Agency – Business & 
    git status   # Confirm .env.local is NOT listed and node_modules is NOT listed
    git commit -m "Initial TSE Agency website with Blueprint Builder and Diagnostic"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/tse-agency-web.git
+   git remote add origin https://github.com/DevPiysuh43/tse-agency-web.git
    git push -u origin main
    ```
 
@@ -97,3 +97,4 @@ Production-ready, responsive multi-page website for **TSE Agency – Business & 
 2. Type your domain (e.g., `tseagency.in`) and click **Add**.
 3. Copy the DNS records shown by Vercel (`A` record for apex `@` and `CNAME` for `www`) into your domain registrar (GoDaddy, Namecheap, Cloudflare, etc.).
 4. Once SSL verifies automatically, update `NEXT_PUBLIC_SITE_URL` to `https://tseagency.in` and verify the same domain in **Resend → Domains** so `CONTACT_FROM_EMAIL` can send from `noreply@tseagency.in`.
+"# tse-agency-web" 
