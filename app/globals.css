@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="light"] {
+  --bg-primary: #FFFAF5;
+  --bg-card: #FFFDF9;
+  --bg-subtle: #FAF2E9;
+  --bg-alt: #FEEEDC;
+  --bg-alt-light: #FFF4E8;
+  --bg-footer: #4D080C;
+  --accent-maroon: #7A0F14;
+  --accent-maroon-hover: #5E0B0F;
+  --accent-maroon-tint: #F9ECEC;
+  --accent-maroon-glow: rgba(122, 15, 20, 0.16);
+  --accent-amber: #C97E1D;
+  --text-primary: #2A2020;
+  --text-muted: #6B5F5F;
+  --text-soft: #8A7D7D;
+  --border-card: #E6DCD1;
+  --border-divider: #EAE0D5;
+  --spotlight-color: rgba(122, 15, 20, 0.08);
+  --shadow-card: 0 2px 14px rgba(42, 32, 32, 0.04);
+  --shadow-card-hover: 0 12px 30px rgba(42, 32, 32, 0.08);
+  --shadow-dropdown: 0 18px 42px rgba(42, 32, 32, 0.11);
+  --shadow-glow: 0 0 28px rgba(122, 15, 20, 0.18);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #12100F;
+  --bg-card: #1A1614;
+  --bg-subtle: #221C19;
+  --bg-alt: #181412;
+  --bg-alt-light: #201A17;
+  --bg-footer: #0C0A09;
+  --accent-maroon: #A5242A;
+  --accent-maroon-hover: #8B1A1F;
+  --accent-maroon-tint: rgba(139, 26, 31, 0.22);
+  --accent-maroon-glow: rgba(139, 26, 31, 0.45);
+  --accent-amber: #F2B35E;
+  --text-primary: #F5EFE8;
+  --text-muted: #B8ACA4;
+  --text-soft: #8E827A;
+  --border-card: #2E2623;
+  --border-divider: #26201D;
+  --spotlight-color: rgba(242, 179, 94, 0.11);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.32);
+  --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --shadow-dropdown: 0 20px 50px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 34px rgba(139, 26, 31, 0.48);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-maroon);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .container-tse {
+    @apply mx-auto w-full max-w-[1200px] px-6 lg:px-8;
+  }
+
+  .card-surface {
+    @apply rounded-[16px] border border-warm-border bg-cream-card shadow-card;
+  }
+
+  .section-divider {
+    @apply border-t border-warm-divider;
+  }
+
+  .editorial-grid-bg {
+    background-image:
+      linear-gradient(to right, var(--border-divider) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border-divider) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
